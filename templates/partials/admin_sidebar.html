@@ -1,0 +1,33 @@
+<aside class="sidebar admin-sidebar">
+  <div class="px-3 mb-3 text-white">
+    <strong><i class="bi bi-shield-lock-fill"></i> Admin Panel</strong>
+  </div>
+  <nav class="nav flex-column">
+    <a class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}" href="{{ url_for('admin_dashboard') }}">
+      <i class="bi bi-speedometer2"></i> Overview
+    </a>
+    <a class="nav-link {% if request.endpoint == 'admin_users' %}active{% endif %}" href="{{ url_for('admin_users') }}">
+      <i class="bi bi-people"></i> Users
+    </a>
+    <a class="nav-link {% if request.endpoint == 'admin_posts' %}active{% endif %}" href="{{ url_for('admin_posts') }}">
+      <i class="bi bi-chat-dots"></i> Posts
+    </a>
+    <a class="nav-link {% if request.endpoint == 'admin_events' %}active{% endif %}" href="{{ url_for('admin_events') }}">
+      <i class="bi bi-calendar-plus"></i> Events
+    </a>
+    <a class="nav-link {% if request.endpoint in ('admin_study_groups', 'admin_study_group_members') %}active{% endif %}" href="{{ url_for('admin_study_groups') }}">
+      <i class="bi bi-people-fill"></i> Study Groups
+    </a>
+    <a class="nav-link {% if request.endpoint == 'admin_resources' %}active{% endif %}" href="{{ url_for('admin_resources') }}">
+      <i class="bi bi-file-earmark"></i> Resources
+    </a>
+    <a class="nav-link {% if request.endpoint == 'admin_announcements' %}active{% endif %}" href="{{ url_for('admin_announcements') }}">
+      <i class="bi bi-megaphone"></i> Announcements
+    </a>
+    <a class="nav-link {% if request.endpoint == 'admin_reports' %}active{% endif %}" href="{{ url_for('admin_reports') }}">
+      <i class="bi bi-flag"></i> Reports
+    </a>
+    <hr class="mx-3 border-secondary">
+    <a class="nav-link" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a>
+  </nav>
+</aside>

@@ -1,0 +1,30 @@
+{% extends "partials/admin_layout.html" %}
+{% block title %}Announcements — StudentConnect{% endblock %}
+{% block admin_content %}
+<div class="page-header"><h1>Official Announcements</h1></div>
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card card-pastel p-4">
+      <h5>Post Announcement</h5>
+      <form method="POST">
+        <div class="mb-2"><input type="text" name="title" class="form-control" placeholder="Title" required></div>
+        <div class="mb-2"><textarea name="content" class="form-control" rows="4" placeholder="Content" required></textarea></div>
+        <button type="submit" class="btn btn-pastel">Publish</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    {% for a in announcements %}
+    <div class="card card-pastel mb-3">
+      <div class="card-body">
+        <h5>{{ a.title }}</h5>
+        <p class="mb-1">{{ a.content }}</p>
+        <small class="text-muted">{{ a.created_at[:16] }}</small>
+      </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No announcements yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

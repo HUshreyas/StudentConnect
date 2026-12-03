@@ -1,0 +1,6 @@
+{% extends "partials/admin_layout.html" %}
+{% block title %}Members — {{ group.name }} — Admin{% endblock %}
+{% block admin_content %}
+{% set back_url = url_for('admin_study_groups') %}
+{% include 'partials/study_group_members_table.html' %}
+{% endblock %}

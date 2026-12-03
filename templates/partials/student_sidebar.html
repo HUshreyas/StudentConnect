@@ -1,0 +1,32 @@
+<aside class="sidebar">
+  <nav class="nav flex-column">
+    <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+      <i class="bi bi-grid-1x2-fill"></i> Dashboard
+    </a>
+    <a class="nav-link {% if request.endpoint in ['feed', 'post_detail', 'create_post'] %}active{% endif %}" href="{{ url_for('feed') }}">
+      <i class="bi bi-chat-square-heart-fill"></i> Community Feed
+    </a>
+    <a class="nav-link {% if request.endpoint in ['timetable', 'add_timetable', 'edit_timetable'] %}active{% endif %}" href="{{ url_for('timetable') }}">
+      <i class="bi bi-calendar-week-fill"></i> Timetable
+    </a>
+    <a class="nav-link {% if request.endpoint in ['study_groups', 'create_study_group'] %}active{% endif %}" href="{{ url_for('study_groups') }}">
+      <i class="bi bi-people-fill"></i> Study Groups
+    </a>
+    <a class="nav-link {% if request.endpoint in ['resources', 'upload_resource'] %}active{% endif %}" href="{{ url_for('resources') }}">
+      <i class="bi bi-folder-fill"></i> Notes & Resources
+    </a>
+    <a class="nav-link {% if request.endpoint in ['lost_found', 'add_lost_found'] %}active{% endif %}" href="{{ url_for('lost_found') }}">
+      <i class="bi bi-search-heart-fill"></i> Lost & Found
+    </a>
+    <a class="nav-link {% if request.endpoint == 'events' %}active{% endif %}" href="{{ url_for('events') }}">
+      <i class="bi bi-calendar-event-fill"></i> Events & Fests
+    </a>
+    <a class="nav-link {% if request.endpoint == 'cgpa_calculator' %}active{% endif %}" href="{{ url_for('cgpa_calculator') }}">
+      <i class="bi bi-calculator-fill"></i> CGPA Calculator
+    </a>
+    <hr class="mx-3">
+    <a class="nav-link text-danger" href="{{ url_for('logout') }}">
+      <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+  </nav>
+</aside>

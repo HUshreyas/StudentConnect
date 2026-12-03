@@ -1,0 +1,21 @@
+{% extends "partials/dashboard_layout.html" %}
+{% block title %}Edit WhatsApp Link — {{ group.name }}{% endblock %}
+{% block dashboard_content %}
+<div class="page-header">
+  <h1><i class="bi bi-whatsapp"></i> Edit WhatsApp Link</h1>
+  <p class="text-muted mb-0">{{ group.name }}</p>
+</div>
+<div class="card card-pastel p-4" style="max-width: 520px;">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">WhatsApp Group Link</label>
+      <input type="url" name="whatsapp_link" class="form-control"
+             value="{{ group.whatsapp_link or '' }}"
+             placeholder="https://chat.whatsapp.com/...">
+      <div class="form-text">Leave empty to remove the link.</div>
+    </div>
+    <button type="submit" class="btn btn-pastel">Save</button>
+    <a href="{{ url_for('study_groups') }}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

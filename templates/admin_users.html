@@ -1,0 +1,46 @@
+{% extends "partials/admin_layout.html" %}
+{% block title %}Manage Users — StudentConnect{% endblock %}
+{% block admin_content %}
+<div class="page-header d-flex justify-content-between flex-wrap gap-2">
+  <h1>User Management</h1>
+  <form method="GET" class="d-flex gap-2">
+    <input type="search" name="q" class="form-control" placeholder="Search users..." value="{{ search }}">
+    <button class="btn btn-outline-pastel" type="submit">Search</button>
+  </form>
+</div>
+
+<div class="card card-pastel">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>College</th><th>Dept</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.college }}</td>
+          <td>{{ u.department }}</td>
+          <td>{% if u.is_banned %}<span class="badge bg-danger">Banned</span>{% else %}<span class="badge bg-success">Active</span>{% endif %}</td>
+          <td>
+            {% if u.is_banned %}
+            <form method="POST" action="{{ url_for('unban_user', user_id=u.id) }}" class="d-inline">
+              <button class="btn btn-sm btn-success">Unban</button>
+            </form>
+            {% else %}
+            <form method="POST" action="{{ url_for('ban_user', user_id=u.id) }}" class="d-inline">
+              <button class="btn btn-sm btn-warning">Ban</button>
+            </form>
+            {% endif %}
+            <form method="POST" action="{{ url_for('delete_user', user_id=u.id) }}" class="d-inline" onsubmit="return confirm('Delete user permanently?');">
+              <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

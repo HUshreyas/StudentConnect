@@ -1,0 +1,29 @@
+{% extends "partials/dashboard_layout.html" %}
+{% block title %}Join {{ group.name }} — StudentConnect{% endblock %}
+{% block dashboard_content %}
+<div class="page-header">
+  <h1><i class="bi bi-person-plus"></i> Join Study Group</h1>
+  <p class="text-muted mb-0">{{ group.name }} · {{ group.subject }}</p>
+</div>
+
+<p class="text-muted">Share your contact details so the group creator can reach you.</p>
+
+<div class="card card-pastel p-4" style="max-width: 520px;">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Your Name</label>
+      <input type="text" name="member_name" class="form-control" value="{{ member_name }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Phone Number</label>
+      <input type="tel" name="member_phone" class="form-control" value="{{ member_phone }}" placeholder="e.g. 9876543210" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Department</label>
+      <input type="text" name="member_department" class="form-control" value="{{ member_department }}" required>
+    </div>
+    <button type="submit" class="btn btn-pastel">Join Group</button>
+    <a href="{{ url_for('study_groups') }}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

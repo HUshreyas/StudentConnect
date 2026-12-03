@@ -1,0 +1,10 @@
+services:
+  studentconnect:
+    build: .
+    image: studentconnect:latest
+    container_name: studentconnect
+    ports: ["5000:5000"]
+    volumes:
+      - ./data:/app/data
+      - ./static/uploads:/app/static/uploads
+    restart: unless-stopped

@@ -1,0 +1,27 @@
+{% extends "partials/admin_layout.html" %}
+{% block title %}Manage Posts — StudentConnect{% endblock %}
+{% block admin_content %}
+<div class="page-header"><h1>Community Posts</h1></div>
+<div class="card card-pastel">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead><tr><th>Title</th><th>Author Email</th><th>Likes</th><th>Date</th><th></th></tr></thead>
+      <tbody>
+        {% for p in posts %}
+        <tr>
+          <td>{{ p.title }}</td>
+          <td>{{ p.email }}</td>
+          <td>{{ p.like_count }}</td>
+          <td>{{ p.created_at[:16] }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('admin_delete_post', post_id=p.id) }}" onsubmit="return confirm('Remove post?');">
+              <button class="btn btn-sm btn-danger">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

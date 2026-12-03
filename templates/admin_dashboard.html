@@ -1,0 +1,60 @@
+{% extends "partials/admin_layout.html" %}
+{% block title %}Admin Dashboard — StudentConnect{% endblock %}
+{% block admin_content %}
+<div class="page-header">
+  <h1>Admin Overview</h1>
+  <p class="text-muted">Manage StudentConnect platform.</p>
+</div>
+
+<div class="row g-3 mb-4">
+  {% for label, key, icon in [
+    ('Users', 'users', 'people'),
+    ('Posts', 'posts', 'chat-dots'),
+    ('Events', 'events', 'calendar-event'),
+    ('Resources', 'resources', 'folder'),
+    ('Reports', 'reports', 'flag'),
+    ('Banned', 'banned', 'person-x')
+  ] %}
+  <div class="col-6 col-md-4 col-lg-2">
+    <div class="card card-pastel stat-card">
+      <div class="stat-value">{{ stats[key] }}</div>
+      <div class="stat-label"><i class="bi bi-{{ icon }}"></i> {{ label }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card card-pastel">
+      <div class="card-header card-header-pastel">Recent Users</div>
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+          <thead><tr><th>Name</th><th>Email</th><th>Dept</th></tr></thead>
+          <tbody>
+            {% for u in recent_users %}
+            <tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.department }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card card-pastel">
+      <div class="card-header card-header-pastel">Recent Reports</div>
+      <div class="card-body">
+        {% for r in recent_reports %}
+        <div class="border-bottom pb-2 mb-2">
+          <strong>{{ r.post_title or 'Post #' ~ r.post_id }}</strong>
+          <p class="small text-muted mb-0">{{ r.reason }} — {{ r.created_at[:16] }}</p>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">No reports.</p>
+        {% endfor %}
+        <a href="{{ url_for('admin_reports') }}" class="btn btn-sm btn-outline-pastel mt-2">View All</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

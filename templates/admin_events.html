@@ -1,0 +1,47 @@
+{% extends "partials/admin_layout.html" %}
+{% block title %}Manage Events — StudentConnect{% endblock %}
+{% block admin_content %}
+<div class="page-header"><h1>Manage Events</h1></div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card card-pastel p-4">
+      <h5>Add Event</h5>
+      <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="action" value="add">
+        <div class="mb-2"><input type="text" name="name" class="form-control" placeholder="Event name" required></div>
+        <div class="mb-2"><textarea name="description" class="form-control" rows="2" placeholder="Description"></textarea></div>
+        <div class="mb-2"><input type="date" name="event_date" class="form-control" required></div>
+        <div class="mb-2"><input type="text" name="venue" class="form-control" placeholder="Venue"></div>
+        <div class="mb-2"><input type="file" name="poster" class="form-control" accept="image/*"></div>
+        <button type="submit" class="btn btn-pastel">Add Event</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card card-pastel">
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead><tr><th>Name</th><th>Date</th><th>Venue</th><th></th></tr></thead>
+          <tbody>
+            {% for e in events %}
+            <tr>
+              <td>{{ e.name }}</td>
+              <td>{{ e.event_date }}</td>
+              <td>{{ e.venue }}</td>
+              <td>
+                <form method="POST">
+                  <input type="hidden" name="action" value="delete">
+                  <input type="hidden" name="event_id" value="{{ e.id }}">
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

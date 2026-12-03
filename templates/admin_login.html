@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — StudentConnect{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="card card-pastel login-card p-4 border-0" style="border-top: 4px solid #636e72 !important;">
+    <h2 class="text-center mb-4"><i class="bi bi-shield-lock"></i> Admin Login</h2>
+    <form method="POST" action="{{ url_for('admin_login') }}">
+      <div class="mb-3">
+        <label class="form-label">Admin Email</label>
+        <input type="email" name="email" class="form-control" required placeholder="admin@studentconnect.edu">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-dark w-100 rounded-pill">Login as Admin</button>
+    </form>
+    <p class="text-center mt-3 mb-0 text-muted small">Default: admin@studentconnect.edu / admin123</p>
+  </div>
+</div>
+{% endblock %}

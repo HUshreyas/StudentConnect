@@ -1,0 +1,32 @@
+{% extends "partials/dashboard_layout.html" %}
+{% block title %}Create Study Group — StudentConnect{% endblock %}
+{% block dashboard_content %}
+<div class="page-header"><h1>Create Study Group</h1></div>
+<div class="card card-pastel p-4" style="max-width: 520px;">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Group Name</label>
+      <input type="text" name="name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Subject</label>
+      <input type="text" name="subject" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Meeting Time</label>
+      <input type="text" name="meeting_time" class="form-control" placeholder="e.g. Saturday 4 PM">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">WhatsApp Group Link <span class="text-muted">(optional)</span></label>
+      <input type="url" name="whatsapp_link" class="form-control" placeholder="https://chat.whatsapp.com/...">
+      <div class="form-text">Members will see this link after they join.</div>
+    </div>
+    <button type="submit" class="btn btn-pastel">Create</button>
+    <a href="{{ url_for('study_groups') }}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

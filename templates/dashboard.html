@@ -1,0 +1,112 @@
+{% extends "partials/dashboard_layout.html" %}
+{% block title %}Dashboard — StudentConnect{% endblock %}
+{% block dashboard_content %}
+<div class="page-header">
+  <h1>Hello, {{ session.user_name }}!</h1>
+  <p class="text-muted">Welcome back to your student hub.</p>
+</div>
+
+{% if announcements %}
+<div class="mb-4">
+  {% for a in announcements %}
+  <div class="alert alert-light border-0 shadow-sm mb-2" style="background: linear-gradient(90deg, #f0e8ff, #fff);">
+    <strong><i class="bi bi-megaphone-fill text-primary"></i> {{ a.title }}</strong>
+    <p class="mb-0 small mt-1">{{ a.content }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card card-pastel stat-card">
+      <div class="stat-value">{{ stats.posts }}</div>
+      <div class="stat-label">My Posts</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card card-pastel stat-card">
+      <div class="stat-value">{{ stats.groups }}</div>
+      <div class="stat-label">Study Groups</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card card-pastel stat-card">
+      <div class="stat-value">{{ stats.resources }}</div>
+      <div class="stat-label">Resources</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card card-pastel stat-card">
+      <div class="stat-value">{{ stats.classes }}</div>
+      <div class="stat-label">Classes</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card card-pastel">
+      <div class="card-header card-header-pastel"><i class="bi bi-calendar-event"></i> Upcoming Events</div>
+      <div class="card-body">
+        {% if events %}
+        {% for e in events %}
+        <div class="d-flex justify-content-between align-items-start mb-3 pb-3 border-bottom">
+          <div>
+            <strong>{{ e.name }}</strong>
+            <p class="small text-muted mb-0">{{ e.venue }} · {{ e.event_date }}</p>
+          </div>
+          <a href="{{ url_for('events') }}" class="btn btn-sm btn-outline-pastel">View</a>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="empty-state py-4"><i class="bi bi-calendar-x"></i><p>No upcoming events</p></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card card-pastel">
+      <div class="card-header card-header-pastel"><i class="bi bi-calendar-week"></i> Timetable Preview</div>
+      <div class="card-body">
+        {% if timetable %}
+        {% for t in timetable %}
+        <div class="class-slot mb-2" style="border-left-color: {{ t.color }}; background: {{ t.color }}22;">
+          <strong>{{ t.subject }}</strong>
+          <span class="small text-muted d-block">{{ t.day }} · {{ t.start_time }}–{{ t.end_time }} · {{ t.room or 'TBA' }}</span>
+        </div>
+        {% endfor %}
+        <a href="{{ url_for('timetable') }}" class="btn btn-sm btn-pastel mt-2">Full Timetable</a>
+        {% else %}
+        <div class="empty-state py-4"><i class="bi bi-calendar-plus"></i><p>No classes yet</p>
+        <a href="{{ url_for('add_timetable') }}" class="btn btn-sm btn-pastel">Add Class</a></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="card card-pastel">
+      <div class="card-header card-header-pastel d-flex justify-content-between">
+        <span><i class="bi bi-chat-heart"></i> Recent Community Posts</span>
+        <a href="{{ url_for('feed') }}" class="btn btn-sm btn-outline-pastel">View Feed</a>
+      </div>
+      <div class="card-body">
+        {% if recent_posts %}
+        {% for p in recent_posts %}
+        <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+          <div>
+            <span class="anon-badge">Anonymous</span>
+            <strong class="ms-2">{{ p.title }}</strong>
+            <p class="small text-muted mb-0">{{ p.created_at[:16] }} · {{ p.like_count }} likes · {{ p.comment_count }} comments</p>
+          </div>
+          <a href="{{ url_for('post_detail', post_id=p.id) }}" class="btn btn-sm btn-link">Read</a>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="text-muted text-center mb-0">No posts yet. <a href="{{ url_for('feed') }}">Start the conversation!</a></p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

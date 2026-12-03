@@ -1,0 +1,47 @@
+{% extends "partials/dashboard_layout.html" %}
+{% block title %}Events — StudentConnect{% endblock %}
+{% block dashboard_content %}
+<div class="page-header">
+  <h1><i class="bi bi-calendar-event-fill"></i> Events & Fest Updates</h1>
+  <p class="text-muted">Never miss what's happening on campus.</p>
+</div>
+
+<h4 class="mb-3">Upcoming Events</h4>
+<div class="row g-4 mb-5">
+  {% for e in upcoming %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card card-pastel h-100 overflow-hidden">
+      {% if e.poster_path %}
+      <img src="{{ url_for('static', filename='uploads/' + e.poster_path) }}" class="event-card-img w-100" alt="{{ e.name }}">
+      {% else %}
+      <div class="event-placeholder"><i class="bi bi-calendar-star"></i></div>
+      {% endif %}
+      <div class="card-body">
+        <h5>{{ e.name }}</h5>
+        <p class="text-muted small">{{ e.description[:120] }}{% if e.description and e.description|length > 120 %}...{% endif %}</p>
+        <p class="small mb-0"><i class="bi bi-calendar3"></i> {{ e.event_date }}</p>
+        <p class="small text-muted"><i class="bi bi-geo-alt"></i> {{ e.venue or 'TBA' }}</p>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12"><div class="empty-state card card-pastel py-4"><p>No upcoming events.</p></div></div>
+  {% endfor %}
+</div>
+
+{% if past %}
+<h4 class="mb-3 text-muted">Past Events</h4>
+<div class="row g-3">
+  {% for e in past %}
+  <div class="col-md-4">
+    <div class="card card-pastel opacity-75">
+      <div class="card-body py-3">
+        <strong>{{ e.name }}</strong>
+        <span class="d-block small text-muted">{{ e.event_date }} · {{ e.venue }}</span>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

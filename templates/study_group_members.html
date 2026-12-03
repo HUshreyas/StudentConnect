@@ -1,0 +1,6 @@
+{% extends "partials/dashboard_layout.html" %}
+{% block title %}Members — {{ group.name }}{% endblock %}
+{% block dashboard_content %}
+{% set back_url = url_for('study_groups') %}
+{% include 'partials/study_group_members_table.html' %}
+{% endblock %}

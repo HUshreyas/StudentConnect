@@ -1,0 +1,35 @@
+{% extends "partials/dashboard_layout.html" %}
+{% block title %}Upload Resource — StudentConnect{% endblock %}
+{% block dashboard_content %}
+<div class="page-header"><h1>Upload Resource</h1></div>
+<div class="card card-pastel p-4" style="max-width: 520px;">
+  <form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input type="text" name="title" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Subject</label>
+      <input type="text" name="subject" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Type</label>
+      <select name="resource_type" class="form-select">
+        <option value="notes">Notes</option>
+        <option value="assignment">Assignment</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">File (PDF, DOC, images)</label>
+      <input type="file" name="file" class="form-control" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.gif">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Or Link URL</label>
+      <input type="url" name="link" class="form-control" placeholder="https://">
+    </div>
+    <button type="submit" class="btn btn-pastel">Upload</button>
+    <a href="{{ url_for('resources') }}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

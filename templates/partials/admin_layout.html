@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-wrapper">
+  {% include 'partials/admin_sidebar.html' %}
+  <main class="main-content w-100">
+    {% block admin_content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

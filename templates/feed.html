@@ -1,0 +1,86 @@
+{% extends "partials/dashboard_layout.html" %}
+{% block title %}Community Feed — StudentConnect{% endblock %}
+{% block dashboard_content %}
+<div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <div>
+    <h1><i class="bi bi-chat-square-heart"></i> Anonymous Feed</h1>
+    <p class="text-muted mb-0">Share freely — your identity stays private.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card card-pastel mb-4">
+      <div class="card-header card-header-pastel">Create Post</div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('create_post') }}">
+          <input type="text" name="title" class="form-control mb-2" placeholder="Title" required maxlength="200">
+          <textarea name="content" class="form-control mb-2" rows="3" placeholder="What's on your mind?" required></textarea>
+          <button type="submit" class="btn btn-pastel"><i class="bi bi-send"></i> Post Anonymously</button>
+        </form>
+      </div>
+    </div>
+
+    <form class="mb-3" method="GET">
+      <div class="input-group">
+        <input type="search" name="q" class="form-control" placeholder="Search posts..." value="{{ search }}">
+        <button class="btn btn-outline-pastel" type="submit"><i class="bi bi-search"></i></button>
+      </div>
+    </form>
+
+    {% if posts %}
+    {% for p in posts %}
+    <div class="card card-pastel post-card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <span class="anon-badge"><i class="bi bi-incognito"></i> Anonymous</span>
+          <span class="post-meta">{{ p.created_at[:16] }}</span>
+        </div>
+        <h5>{{ p.title }}</h5>
+        <p class="text-muted">{{ p.content[:300] }}{% if p.content|length > 300 %}...{% endif %}</p>
+        <div class="d-flex gap-2 flex-wrap align-items-center">
+          <form method="POST" action="{{ url_for('like_post', post_id=p.id) }}" class="d-inline">
+            <button type="submit" class="btn btn-sm {% if p.user_liked %}btn-danger{% else %}btn-outline-danger{% endif %}">
+              <i class="bi bi-heart{% if p.user_liked %}-fill{% endif %}"></i> {{ p.like_count }}
+            </button>
+          </form>
+          <a href="{{ url_for('post_detail', post_id=p.id) }}" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-chat"></i> {{ p.comment_count }}
+          </a>
+          <a href="{{ url_for('post_detail', post_id=p.id) }}" class="btn btn-sm btn-link">Read more</a>
+          {% if p.user_id == session.user_id %}
+          <form method="POST" action="{{ url_for('delete_post', post_id=p.id) }}" class="d-inline ms-auto" onsubmit="return confirm('Delete this post?');">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="empty-state card card-pastel">
+      <i class="bi bi-chat-dots"></i>
+      <p>{% if search %}No posts match your search.{% else %}Be the first to post!{% endif %}</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card card-pastel sticky-top" style="top: 80px;">
+      <div class="card-header card-header-pastel"><i class="bi bi-fire"></i> Trending</div>
+      <div class="card-body">
+        {% if trending %}
+        {% for t in trending %}
+        <a href="{{ url_for('post_detail', post_id=t.id) }}" class="trending-item d-block text-decoration-none text-dark">
+          <strong class="small">{{ t.title }}</strong>
+          <span class="d-block small text-muted">{{ t.like_count }} likes · {{ t.comment_count }} comments</span>
+        </a>
+        {% endfor %}
+        {% else %}
+        <p class="text-muted small mb-0">No trending posts yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
